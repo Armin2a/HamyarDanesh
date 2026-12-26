@@ -23,11 +23,12 @@ from bidi.algorithm import get_display
 import arabic_reshaper
 import re
 from kivymd.font_definitions import theme_font_styles
+from kivy.resources import resource_find
 
+print("KV FILE:", resource_find("myquiz.kv"))
 class MyQuiz(MDApp):
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def build(self):
 
         styles = {
             "PersianMenuTitle": [
@@ -44,6 +45,21 @@ class MyQuiz(MDApp):
                 theme_font_styles.append(name)
 
             self.theme_cls.font_styles[name] = settings
+
+        sm = ScreenManager()
+
+        sm.add_widget(HomeScreen(name='home'))
+        sm.add_widget(QuizScreen(name='quiz'))
+        sm.add_widget(EndQuizScreen(name='end_quiz'))
+        sm.add_widget(AboutScreen(name='about'))
+        sm.add_widget(DescriptiveQuestionsScreen(name='descriptive_questions'))
+        sm.add_widget(SmartQuizScreen(name='smart_quiz'))
+
+        self.data_base = DataBase()
+
+        sm.current = 'home'
+
+        return sm
 
     def persian_text(self, text):
         return get_display(arabic_reshaper.reshape(text))
