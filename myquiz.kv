@@ -27,31 +27,37 @@
             spacing: dp(2)
             size_hint_x: 1
             MDLabel:
-                text: app.persian_text(root.title)
+                text: root.title
+
                 font_style: "PersianMenuTitle"
+                font_direction: "rtl"
+                font_script_name: "Arab"
 
                 size_hint_y: None
                 height: dp(40)
 
                 text_size: self.width, None
-                valign: 'middle'
-                halign: 'right'
+                valign: "middle"
+                halign: "right"
 
                 shorten: True
-                shorten_from: 'right'
+                shorten_from: "right"
                 max_lines: 1
 
                 color: (0, 0, 0, 1)
             MDLabel:
-                text: app.persian_text(root.description)
+                text: root.description
+
                 font_style: "PersianMenuDescription"
+                font_direction: "rtl"
+                font_script_name: "Arab"
 
                 size_hint_y: None
                 height: dp(20)
 
                 text_size: self.width, None
-                valign: 'middle'
-                halign: 'right'
+                valign: "middle"
+                halign: "right"
 
                 color: (0.5, 0.5, 0.5, 1)
 
