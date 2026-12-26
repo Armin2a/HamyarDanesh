@@ -28,29 +28,34 @@
             size_hint_x: 1
             MDLabel:
                 text: app.persian_text(root.title)
-                font_size: '16sp'
-                bold: True
+                font_style: "PersianMenuTitle"
+
                 size_hint_y: None
                 height: dp(40)
+
                 text_size: self.width, None
                 valign: 'middle'
                 halign: 'right'
+
                 shorten: True
                 shorten_from: 'right'
                 max_lines: 1
+
                 color: (0, 0, 0, 1)
-                font_name: "PersianFont"
             MDLabel:
                 text: app.persian_text(root.description)
-                font_size: '12sp'
+                font_style: "PersianMenuDescription"
+
                 size_hint_y: None
                 height: dp(20)
+
                 text_size: self.width, None
                 valign: 'middle'
                 halign: 'right'
+
                 color: (0.5, 0.5, 0.5, 1)
+
                 opacity: 1 if root.has_description else 0
-                font_name: "PersianFont"
         MDIcon:
             icon: root.icon
             size_hint: None, None

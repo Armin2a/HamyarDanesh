@@ -1,3 +1,6 @@
+import os
+
+os.environ["KIVY_TEXT"] = "sdl2"
 from kivy.config import Config
 Config.set('graphics', 'width', '350')
 Config.set('graphics', 'height', '600')
@@ -15,11 +18,33 @@ from screens.descriptive_questions_screen import DescriptiveQuestionsScreen
 from screens.smart_quiz_screen import SmartQuizScreen
 from database import DataBase
 from kivy.core.text import Label as CoreLabel
+print("TEXT PROVIDER:", CoreLabel.__module__)
 from bidi.algorithm import get_display
 import arabic_reshaper
 import re
+from kivymd.font_definitions import theme_font_styles
 
 class MyQuiz(MDApp):
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+        styles = {
+            "PersianMenuTitle": [
+                "PersianFont", 16, True, 0
+            ],
+            "PersianMenuDescription": [
+                "PersianFont", 12, False, 0
+            ],
+        }
+
+        for name, settings in styles.items():
+
+            if name not in theme_font_styles:
+                theme_font_styles.append(name)
+
+            self.theme_cls.font_styles[name] = settings
+
     def persian_text(self, text):
         return get_display(arabic_reshaper.reshape(text))
 
