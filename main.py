@@ -22,8 +22,8 @@ print("TEXT PROVIDER:", CoreLabel.__module__)
 from bidi.algorithm import get_display
 import arabic_reshaper
 import re
-from kivymd.font_definitions import theme_font_styles
 from kivy.resources import resource_find
+from kivymd.uix.label import MDLabel
 
 print("KV FILE:", resource_find("myquiz.kv"))
 class MyQuiz(MDApp):
@@ -122,24 +122,40 @@ class MyQuiz(MDApp):
 
     def build(self):
 
-        styles = {
-            "PersianMenuTitle": [
-                "PersianFont", 16, True, 0
-            ],
-            "PersianMenuDescription": [
-                "PersianFont", 12, False, 0
-            ],
-        }
-
-        for name, settings in styles.items():
-
-            if name not in theme_font_styles:
-                theme_font_styles.append(name)
-
-            self.theme_cls.font_styles[name] = settings
+        
 
         print("REGISTERED STYLES:")
         print(list(self.theme_cls.font_styles.keys()))
+
+        # تست Theme Manager
+        test_label = MDLabel()
+
+        print("\n========== THEME TEST ==========")
+
+        print("APP THEME ID:", id(self.theme_cls))
+        print("LABEL THEME ID:", id(test_label.theme_cls))
+
+        print(
+            "APP STYLES:",
+            list(self.theme_cls.font_styles.keys())
+        )
+
+        print(
+            "LABEL STYLES:",
+            list(test_label.theme_cls.font_styles.keys())
+        )
+
+        print(
+            "LABEL HAS TITLE:",
+            "PersianMenuTitle" in test_label.theme_cls.font_styles
+        )
+
+        print(
+            "LABEL HAS DESCRIPTION:",
+            "PersianMenuDescription" in test_label.theme_cls.font_styles
+        )
+
+        print("================================\n")
 
         sm = ScreenManager()
 
