@@ -28,39 +28,6 @@ from kivy.resources import resource_find
 print("KV FILE:", resource_find("myquiz.kv"))
 class MyQuiz(MDApp):
 
-    def build(self):
-
-        styles = {
-            "PersianMenuTitle": [
-                "PersianFont", 16, True, 0
-            ],
-            "PersianMenuDescription": [
-                "PersianFont", 12, False, 0
-            ],
-        }
-
-        for name, settings in styles.items():
-
-            if name not in theme_font_styles:
-                theme_font_styles.append(name)
-
-            self.theme_cls.font_styles[name] = settings
-
-        sm = ScreenManager()
-
-        sm.add_widget(HomeScreen(name='home'))
-        sm.add_widget(QuizScreen(name='quiz'))
-        sm.add_widget(EndQuizScreen(name='end_quiz'))
-        sm.add_widget(AboutScreen(name='about'))
-        sm.add_widget(DescriptiveQuestionsScreen(name='descriptive_questions'))
-        sm.add_widget(SmartQuizScreen(name='smart_quiz'))
-
-        self.data_base = DataBase()
-
-        sm.current = 'home'
-
-        return sm
-
     def persian_text(self, text):
         return get_display(arabic_reshaper.reshape(text))
 
@@ -154,16 +121,39 @@ class MyQuiz(MDApp):
         return "\n".join(result)
 
     def build(self):
-        # کیوی خودکار فایل myquiz.kv را بارگذاری می‌کند
+
+        styles = {
+            "PersianMenuTitle": [
+                "PersianFont", 16, True, 0
+            ],
+            "PersianMenuDescription": [
+                "PersianFont", 12, False, 0
+            ],
+        }
+
+        for name, settings in styles.items():
+
+            if name not in theme_font_styles:
+                theme_font_styles.append(name)
+
+            self.theme_cls.font_styles[name] = settings
+
+        print("REGISTERED STYLES:")
+        print(list(self.theme_cls.font_styles.keys()))
+
         sm = ScreenManager()
+
         sm.add_widget(HomeScreen(name='home'))
         sm.add_widget(QuizScreen(name='quiz'))
         sm.add_widget(EndQuizScreen(name='end_quiz'))
         sm.add_widget(AboutScreen(name='about'))
         sm.add_widget(DescriptiveQuestionsScreen(name='descriptive_questions'))
         sm.add_widget(SmartQuizScreen(name='smart_quiz'))
+
         self.data_base = DataBase()
+
         sm.current = 'home'
+
         return sm
 
 if __name__ == '__main__':
